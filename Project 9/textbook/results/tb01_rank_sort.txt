@@ -1,0 +1,10 @@
+### command: ./bin/tb01_rank_sort -- median of 3 runs
+Rank sort (O(n^2) comparisons). Times in microseconds; GPU kernel times are the mean of repeated launches.
+       n   CPU 1 core    GPU naive    GPU tiled   tiled+copies thrust::sort    Gcompares/s  correct
+     256          9.3          3.1          2.9           19.2         19.5           22.9      yes
+    1000        136.9         17.0          8.5           27.8         18.0          118.1      yes
+   16384      36656.3        278.8        123.9          147.6         30.7         2166.4      yes
+   65536     585395.2       2232.4       1472.3         1468.0        215.9         2917.1      yes
+  262144      skipped      29885.8      22351.3        23971.1         88.0         3074.5      yes
+
+The C* simulator times the same algorithm at n = 256 and 1000 (1 time unit ~ 1 ns).

@@ -1,0 +1,16 @@
+
+Program Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+
+*n =  100  sum of x forces (should be ~0) = -3.541611448554E-014  force[1].x = -7.469361158846E-001
+SECTION parallel time =  1.471110000000E+005  sequential time =  1.462416000000E+006  speedup =  9.940901768053E+000
+
+
+SEQUENTIAL EXECUTION TIME: 1471812
+PARALLEL EXECUTION TIME: 156510
+SPEEDUP:    9.40
+NUMBER OF PROCESSORS USED: 10
+
+*TERMINATE C* SYSTEM
+

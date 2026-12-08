@@ -1,0 +1,11 @@
+Rank sort with grouping, n = 65536 (70 SMs). Kernel times in microseconds, mean of 20 launches.
+version                       G   blocks    time (us)    Gcompares/s   vs tiled  correct
+rank_sort_tiled (tb01)        1      256       1488.3         2885.9      1.00x      yes
+rank_sort_grouped             1      256       1937.6         2216.7      0.77x      yes
+rank_sort_grouped             2      128       1567.5         2740.0      0.95x      yes
+rank_sort_grouped             4       64       1323.9         3244.1      1.12x      yes
+rank_sort_grouped             8       32       2404.6         1786.1      0.62x      yes
+rank_sort_grouped            16       16       5082.8          845.0      0.29x      yes
+rank_sort_grouped            32        8       8707.8          493.2      0.17x      yes
+
+blocks < 70 means fewer blocks than SMs: some SMs sit idle.

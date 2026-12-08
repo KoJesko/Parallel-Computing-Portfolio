@@ -1,0 +1,10 @@
+### command: ./bin/ex7_filter_pipeline -- median of 3 runs
+3x3 averaging filter applied P times; the image stays on the GPU between passes.
+Times in ms. End to end = copy in + P kernels + copy out.
+     n    P   CPU 1 core      copy in    P kernels     copy out   end to end    speedup  correct
+  1280    1         0.83         0.41        0.031         0.37         0.83       1.0x      yes
+  1280   20        16.76         0.41        0.422         0.39         1.23      13.9x      yes
+  4096    1         8.90         3.42        0.665         3.25         7.33       1.2x      yes
+  4096   20       187.06         3.32        5.668         3.41        12.67      14.7x      yes
+  8192    1        36.84        12.25        1.082        12.92        26.31       1.4x      yes
+  8192   20       731.78        12.33       29.669        12.99        55.00      14.3x      yes

@@ -8,6 +8,7 @@ Every parallel program is checked against a sequential reference, and most have 
 
 | | Project | Architecture | Result |
 |:-:|---|---|---|
+| 9 | [GPU computing with CUDA](Project%209/) | RTX 5070 Ti (Blackwell) · CUDA · PyTorch · C\* | All 10 CS610 GPU labs run locally, plus nine textbook programs translated to CUDA and Exercises 1–8. Red-black SOR converges in **38× fewer sweeps** than Jacobi; a `uchar4` histogram runs **91×** a CPU core; the N-body GPU speedup drops from 2,404× to a fair **79×** once the CPU code is vectorized and threaded |
 | 7 | [Cannon's matrix multiply](Project%207/) | 2-D torus · pthreads + AVX2 · CUDA | **208× on 256 processors** (81% efficiency), and up to 73× faster than the naive gather. 633 GFLOP/s on the CPU, **8.4 TFLOP/s on the GPU** (82–100% of cuBLAS) |
 | 8 | [Image filtering on a hypercube](Project%208/) | 7-D hypercube (128 nodes) · MS-MPI · CUDA | Filter phase scales **128× on 128 nodes** thanks to a Gray-code strip layout where every halo exchange is one hop. CUDA is ~21× faster than 8 MPI cores |
 | 6 | [Numerical integration on a mesh](Project%206/) | 2-D mesh · MPI · pthreads · CUDA | **107× on 144 processors**. Summing toward the centre of the mesh beats the naive gather by 23% |
@@ -25,8 +26,9 @@ Every parallel program is checked against a sequential reference, and most have 
 | [6](Project%206/) | Trapezoidal integration of π | Neighbour-only summation on the mesh (O(√P) steps instead of O(P)), plus MPI `Cart_create`, pinned pthreads and CUDA versions |
 | [7](Project%207/) | Matrix multiply | Cannon's algorithm with whole-block messages and computation overlapped with communication, compared against mesh and no-overlap variants. AVX2 CPU kernel and a CUDA torus of thread blocks |
 | [8](Project%208/) | Spatial image filter | Binomial-tree broadcast, Gray-code layout and a two-phase halo exchange on a simulated 7-D hypercube. Real MPI from 1 to 128 ranks, and CUDA |
+| [9](Project%209/) | GPU computing (CUDA) | CS610 Labs 0–9 run on a local RTX 5070 Ti instead of AWS: occupancy, coalescing, bank conflicts, reductions, privatized histograms, Jacobi with red-black SOR, streams, Tensor Cores, PyTorch kernels. Nsight profiles, textbook programs on CUDA vs the C\* simulator, and Exercises 1–8 (ring N-body model fit, sieve) |
 
-Projects 5–8 each have their own detailed write-up covering the algorithm, efficiency analysis, full results tables and screen captures. Projects 3 and 4 have a `PerformanceSummary.txt`.
+Projects 5–9 each have their own detailed write-up covering the algorithm, efficiency analysis, full results tables and screen captures. Projects 3 and 4 have a `PerformanceSummary.txt`.
 
 `parallel/` holds the example programs and headers that came with the course.
 

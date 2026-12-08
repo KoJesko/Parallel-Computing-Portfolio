@@ -1,0 +1,16 @@
+
+Program Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+
+*n =   16  trace(C) =  6.641140000000E+003
+SECTION parallel time =  9.650000000000E+002  sequential time =  1.491200000000E+005  speedup =  1.545284974093E+002
+
+
+SEQUENTIAL EXECUTION TIME: 160414
+PARALLEL EXECUTION TIME: 12262
+SPEEDUP:   13.08
+NUMBER OF PROCESSORS USED: 273
+
+*TERMINATE C* SYSTEM
+

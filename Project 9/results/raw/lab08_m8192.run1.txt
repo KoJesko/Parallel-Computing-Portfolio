@@ -1,0 +1,12 @@
+Dense layer Y = ReLU(XW + b): M=8192 (batch), K=4096, N=4096  -> 274.9 GFLOP per forward pass
+cuBLAS FP32 vs CPU (8 sampled rows): max |err| = 8.1e-06
+
+version                       time(ms)    GFLOP/s     rel.err
+tiled GEMM + 2 kernels           83.45       3294     0.0e+00
+tiled GEMM, fused epilogue       81.70       3364     0.0e+00
+cuBLAS FP32 + fused b/ReLU        7.95      34560     0.0e+00
+WMMA Tensor Core FP16            12.07      22782     2.7e-04
+cuBLAS FP16 Tensor Core           3.17      86733     2.7e-04
+cuBLAS FP16 + 2 kernels           3.57      77044     2.7e-04
+
+FP16 rows trade a small error (~1e-4) for Tensor Core speed: the basis of mixed-precision training.

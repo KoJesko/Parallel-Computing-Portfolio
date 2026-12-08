@@ -1,0 +1,11 @@
+Trapezoid integration of 4/(1+t^2) on [0,1]. Times in microseconds.
+      points   CPU 1 core  GPU atomic/pt   GPU localsum       Gsamples/s    CPU error    GPU error    speedup
+        1200          0.9           11.2            5.3              0.2      1.1e-07      3.3e-08       0.2x
+       30000         19.3           65.9            5.9              5.1      1.0e-09      5.7e-08       3.2x
+     1048576        673.1         2449.3            7.5            139.6      4.2e-11      9.2e-09      89.6x
+    16777216      10770.9        36214.6           46.5            361.0      3.0e-10      7.8e-09     231.7x
+   134217728      86175.4        skipped          363.7            369.0      3.0e-10      1.1e-08     236.9x
+  1073741824     689544.6        skipped         3357.9            319.8      1.7e-10      2.8e-09     205.4x
+
+C* (Figure 5.8): 40 processes x 30 points = 1200 points; 1000 x 30 = 30000 points.
+Samples are float (about 7 digits), so neither error can fall far below 1e-7.

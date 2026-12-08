@@ -1,0 +1,19 @@
+
+3x3 averaging filter (3x3, divisor 9). Times in microseconds.
+     n   CPU 1 core     global   constant     shared   Mpixels/s  shared+copies    speedup  correct
+    64          4.5        1.8        1.2        2.0        2083           20.5         2x      yes
+   256         72.1        2.5        1.5        2.2       29243           52.1        32x      yes
+  1280       1761.4       24.4       10.8       22.8       71983          605.0        77x      yes
+  4096      18207.4      276.8      194.5      265.6       63168         6427.5        69x      yes
+  8192      72941.3     1297.7      924.4     1177.8       56978        24916.4        62x      yes
+
+5x5 pyramid (Figure 10.3) filter (5x5, divisor 81). Times in microseconds.
+     n   CPU 1 core     global   constant     shared   Mpixels/s  shared+copies    speedup  correct
+    64         10.1        2.2        1.4        2.0        2082           20.8         5x      yes
+   256        170.3        3.3        1.8        2.5       25829          203.5        67x      yes
+  1280       4204.1       43.2       18.2       30.5       53764          620.0       138x      yes
+  4096      43289.9      446.7      257.3      389.4       43090         6445.5       111x      yes
+  8192     172139.3     1728.9      975.3     1427.2       47020        30355.8       121x      yes
+
+The C* simulator runs the 3x3 filter at n = 64 and 256 (one process per row);
+Figure 10.4 uses n = 1280 on a 128-processor hypercube.

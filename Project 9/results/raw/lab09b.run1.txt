@@ -1,0 +1,18 @@
+GPU: NVIDIA GeForce RTX 5070 Ti | PyTorch 2.15.0+cu132 
+
+1. Matrix multiply 4096 x 4096 (137 GFLOP)
+   CPU (8 threads, FP32):     212.7 ms       646 GFLOP/s
+   GPU FP32                    :      4.20 ms     32733 GFLOP/s  (51x the CPU)
+   GPU FP16 (Tensor Cores)     :      2.18 ms     63161 GFLOP/s  (98x the CPU)
+
+2. Arithmetic intensity (flops per byte of DRAM traffic)
+   x + y :       46 GFLOP/s,    553 GB/s  -> 1 flop per 12 bytes: memory-bound
+   x @ y :    33827 GFLOP/s                -> ~n/6 flops per byte: compute-bound
+
+3. Training throughput of an MLP (4096 -> 4096 -> 4096 -> 10)
+    batch   FP32 samples/s   AMP samples/s
+       16            10196            7561
+       64            42386           30592
+      256            99644           98570
+     1024           135480          198091
+   Small batches cannot fill the GPU's thousands of threads; AMP uses Tensor Cores.

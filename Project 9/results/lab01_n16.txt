@@ -1,0 +1,10 @@
+### command: ./bin/lab01_vector_add 16 256 -- median of 5 runs
+n = 2^16 = 65536 floats (0 MB per array), 256 threads/block, 256 blocks
+CPU (1 core)                :     0.04 ms
+Host->device copy (a, b)    :     0.04 ms  (11.7 GB/s over PCIe)
+Kernel, one thread/element  :    0.001 ms  (558 GB/s = 62% of 896 GB/s peak)
+Kernel, grid-stride ( 560 b) :    0.001 ms  (530 GB/s)
+Device->host copy (c)       :     0.03 ms
+Speedup, kernel only        :     25.2x
+Speedup, including copies   :     0.48x   <- Amdahl: the copies are the 'sequential' part
+Result check                : PASSED

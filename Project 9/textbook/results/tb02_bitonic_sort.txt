@@ -1,0 +1,10 @@
+### command: ./bin/tb02_bitonic_sort -- median of 3 runs
+Bitonic merge sort. Times in microseconds (GPU: mean of repeated sorts of the same input).
+        n    steps CPU std::sort    GPU global  launches    GPU shared  launches   thrust::sort  correct
+       64       21          1.8          36.7        21           4.2         1           17.9      yes
+      512       45         12.0          58.2        45           6.1         1           17.1      yes
+    65536      136       2375.9         183.0       136          50.7        28           41.2      yes
+  1048576      210      45549.1        1096.6       210         569.9        66          125.6      yes
+ 16777216      300     871748.6       63963.1       300       27183.7       120         1210.2      yes
+
+The C* simulator times the same algorithm at n = 64 and 512 (1 time unit ~ 1 ns).

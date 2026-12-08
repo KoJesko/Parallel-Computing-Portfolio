@@ -1,0 +1,23 @@
+### command: ./bin/ex6_monte_carlo_seed_rank -- median of 3 runs
+(a) Error of the estimate, |estimate - pi|, against the statistical 0.64/sqrt(samples)
+  threads  per thr    samples 0.64/sqrt(n)    same_seed    seed+rank
+      100     1000      1e+05      2.0e-03      3.8e-02      1.3e-03
+    10000     1000      1e+07      2.0e-04      3.8e-02      7.3e-04
+   262144      400      1e+08      6.3e-05      2.8e-02      6.6e-05
+  1048576     1000      1e+09      2.0e-05      3.8e-02      1.8e-05
+  1048576        1      1e+06      6.3e-04      8.6e-01      2.0e-02
+  1048576        2      2e+06      4.4e-04      4.3e-01      1.0e-02
+  1048576       10      1e+07      2.0e-04      1.5e-01      2.0e-03
+
+(b) Correlation of the k-th random number of thread r with that of thread r+1 (seed + rank)
+  k      A^k mod M  (A^k mod M)/M  correlation
+  1          16807       0.000008       1.0000
+  2      282475249       0.131538       0.3146
+  3     1622650073       0.755605      -0.1080
+  4      984943658       0.458650      -0.4897
+  5     1144108930       0.532767      -0.4936
+  6      470211272       0.218959      -0.0261
+  7      101027544       0.047045       0.7310
+  8     1457850878       0.678865      -0.3080
+
+Independent streams would show correlation ~0 at every k.

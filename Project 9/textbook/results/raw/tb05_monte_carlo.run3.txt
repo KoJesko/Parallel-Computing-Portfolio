@@ -1,0 +1,9 @@
+Monte Carlo integration of 4/(1+x^2) on [0,1]. Times in microseconds; errors are |estimate - pi|.
+  threads  samples   CPU 1 core   same_seed      error |    leapfrog      error |      philox      error |  CPU error    speedup
+      100    1e+05        217.2       112.2    3.8e-02 |        62.8    3.6e-03 |        41.7    4.6e-03 |    3.6e-03         5x
+    10000    1e+07      22308.3        58.4    3.8e-02 |        65.7    1.4e-04 |        45.4    9.7e-05 |    1.4e-04       491x
+   262144    1e+08     229479.2       316.2    2.8e-02 |       627.0    5.3e-05 |       609.7    5.6e-05 |    5.3e-05       376x
+  1048576    1e+09    2289131.1      2879.1    3.8e-02 |      2976.5    1.0e-05 |      1732.0    2.9e-05 |    1.0e-05      1322x
+
+Expected statistical error ~ 0.64/sqrt(samples). The leapfrog GPU estimate matches the sequential
+one because the threads use exactly the same random numbers. C*: 100 MPI processes x 1000 samples.

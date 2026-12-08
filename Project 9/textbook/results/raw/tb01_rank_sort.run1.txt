@@ -1,0 +1,9 @@
+Rank sort (O(n^2) comparisons). Times in microseconds; GPU kernel times are the mean of repeated launches.
+       n   CPU 1 core    GPU naive    GPU tiled   tiled+copies thrust::sort    Gcompares/s  correct
+     256          9.6          3.1          2.9           19.9         19.5           22.9      yes
+    1000        136.9         17.0          8.4           28.0         18.1          118.4      yes
+   16384      36496.8        291.3        138.3          150.7        311.2         1940.6      yes
+   65536     584190.0       2232.4       1472.3         1459.4         36.1         2917.1      yes
+  262144      skipped      28166.7      23373.2        24118.8         87.1         2940.1      yes
+
+The C* simulator times the same algorithm at n = 256 and 1000 (1 time unit ~ 1 ns).

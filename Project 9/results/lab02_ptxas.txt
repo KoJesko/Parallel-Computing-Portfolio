@@ -1,0 +1,10 @@
+Compiling entry function '_Z15mm_tiled_coarseILi32ELi4EEvPKfS1_Pfi' for 'sm_120'
+Used 64 registers, used 1 barriers, 8192 bytes smem
+Compiling entry function '_Z8mm_tiledILi32EEvPKfS1_Pfi' for 'sm_120'
+Used 45 registers, used 1 barriers, 8192 bytes smem
+Compiling entry function '_Z8mm_tiledILi16EEvPKfS1_Pfi' for 'sm_120'
+Used 40 registers, used 1 barriers, 2048 bytes smem
+Compiling entry function '_Z8mm_naivePKfS0_Pfi' for 'sm_120'
+Used 33 registers, used 0 barriers
+Compiling entry function '_Z12mm_naive_badPKfS0_Pfi' for 'sm_120'
+Used 40 registers, used 0 barriers

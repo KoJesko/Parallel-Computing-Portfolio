@@ -1,0 +1,9 @@
+### command: ./bin/ex4_nbody_cpu_fairness -- median of 3 runs
+N-body forces, CPU fairness. 16 OpenMP threads. Times in ms (rows sampled above 16384 and scaled).
+      n     original        rsqrt    rsqrt+omp rsqrt gain   omp gain    GPU tiled     GPU/orig      GPU/omp
+   4096        42.66        12.14         1.42       3.5x       9.1x        0.086         499x          17x
+        rel. error vs original: rsqrt 6.6e-06, omp 6.6e-06, GPU 7.4e-08   (CPU rsqrt: 27.6 GFLOP/s, omp: 235.6 GFLOP/s)
+  16384       685.01       202.72        22.34       3.4x       9.1x        0.363        1887x          62x
+        rel. error vs original: rsqrt 4.0e-05, omp 4.0e-05, GPU 2.9e-07   (CPU rsqrt: 26.5 GFLOP/s, omp: 240.3 GFLOP/s)
+  65536     10946.23      3109.68       380.93       3.5x       8.2x        4.556        2404x          79x
+        rel. error vs original: rsqrt 2.9e-05, omp 2.9e-05, GPU 1.2e-07   (CPU rsqrt: 27.6 GFLOP/s, omp: 225.5 GFLOP/s)

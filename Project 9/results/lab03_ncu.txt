@@ -1,0 +1,49 @@
+==PROF== Connected to process 23951 (~/Downloads/CS610-GPU-CUDA-student/CS610-GPU-CUDA-student/cuda-labs/bin/lab03_memory_access)
+==PROF== Profiling "transpose_shared": 0%....50%....100% - 1 pass
+==PROF== Profiling "transpose_shared": 0%....50%....100% - 1 pass
+Part A: strided copy over a 4 MB array (peak 896 GB/s)
+  stride  elements   time(ms)  useful GB/s   efficiency
+       1    1048576      0.010        863.5        96.4%
+       2     524288      0.009        455.6        50.8%
+       4     262144      0.009        229.1        25.6%
+       8     131072      0.010        108.3        12.1%
+      16      65536      0.009         56.8         6.3%
+      32      32768      0.009         30.0         3.3%
+
+  offset  time(ms)  GB/s     (misaligned starts cost far less than strides)
+       0     0.009   898.1
+       8     0.027   311.5
+      16     0.009   885.2
+      24     0.009   889.2
+      32     0.009   888.3
+
+Part B: 2048 x 2048 matrix transpose (17 MB)
+  kernel                          time(ms)    GB/s   check
+  copy (upper bound)                 0.022   1552.9   ok
+  transpose naive                    0.151    221.6   ok
+  transpose shared, conflicts       26.208      1.3   ok
+  transpose shared, padded           0.013   2629.7   ok
+==PROF== Disconnected from process 23951
+[23951] lab03_memory_access@127.0.0.1
+  void transpose_shared<0>(const float *, float *, int) (64, 64, 1)x(32, 8, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Section: Command line profiler metrics
+    -------------------------------------------------------- ----------- ------------
+    Metric Name                                              Metric Unit Metric Value
+    -------------------------------------------------------- ----------- ------------
+    gpu__time_duration.sum                                            us        37.28
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                4,089,905
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                        0
+    l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum                    4,220,977
+    -------------------------------------------------------- ----------- ------------
+
+  void transpose_shared<1>(const float *, float *, int) (64, 64, 1)x(32, 8, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Section: Command line profiler metrics
+    -------------------------------------------------------- ----------- ------------
+    Metric Name                                              Metric Unit Metric Value
+    -------------------------------------------------------- ----------- ------------
+    gpu__time_duration.sum                                            us        23.20
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                      111
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum                        0
+    l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum                      131,183
+    -------------------------------------------------------- ----------- ------------
+

@@ -1,0 +1,57 @@
+=== Device 0: NVIDIA GeForce RTX 5070 Ti ===
+Compute capability        : 12.0  (compile with -arch=sm_120)
+CUDA driver / runtime      : 13.5 / 13.5
+
+--- Processors (the 'many processors' of the GPU) ---
+Streaming multiprocessors  : 70
+FP32 cores per SM (approx) : 128  -> 8960 cores total
+Warp size                  : 32 threads (scheduled together, SIMT)
+Max threads per block      : 1024
+Max threads per SM         : 1536  (= 48 warps resident at once)
+Max blocks per SM          : 24
+Max resident threads (GPU) : 107520
+Core clock                 : 2482 MHz
+
+--- Memory hierarchy (fastest to slowest) ---
+Registers per SM           : 65536 x 32-bit (256 KB)
+Max registers per thread   : 255
+Shared memory per SM       : 100 KB
+Shared memory per block    : 48 KB default, 99 KB opt-in max
+L2 cache                   : 49152 KB (shared by all SMs)
+Constant memory            : 64 KB
+Global memory (DRAM)       : 16.7 GB, 256-bit bus
+
+--- Peak rates (the roofline) ---
+Peak FP32                  : 44477 GFLOP/s
+Peak DRAM bandwidth        : 896 GB/s
+Machine balance            : 49.6 flops per byte
+  -> a kernel doing fewer flops per byte of DRAM traffic than this is memory-bound.
+
+--- Host <-> device and concurrency ---
+Copy engines               : 2 (copies can overlap kernels)
+Concurrent kernels         : yes
+Unified addressing         : yes
+Managed (unified) memory   : yes
+
+--- Occupancy: resident threads per SM / max threads per SM ---
+  light_kernel           regs/thread=  8  static smem/block=     0 B
+      block=  32  blocks/SM=24  threads/SM= 768  occupancy= 50.0%
+      block=  64  blocks/SM=24  threads/SM=1536  occupancy=100.0%
+      block= 128  blocks/SM=12  threads/SM=1536  occupancy=100.0%
+      block= 256  blocks/SM= 6  threads/SM=1536  occupancy=100.0%
+      block= 512  blocks/SM= 3  threads/SM=1536  occupancy=100.0%
+      block=1024  blocks/SM= 1  threads/SM=1024  occupancy= 66.7%
+  shared_heavy_kernel    regs/thread= 11  static smem/block= 32768 B
+      block=  32  blocks/SM= 3  threads/SM=  96  occupancy=  6.2%
+      block=  64  blocks/SM= 3  threads/SM= 192  occupancy= 12.5%
+      block= 128  blocks/SM= 3  threads/SM= 384  occupancy= 25.0%
+      block= 256  blocks/SM= 3  threads/SM= 768  occupancy= 50.0%
+      block= 512  blocks/SM= 3  threads/SM=1536  occupancy=100.0%
+      block=1024  blocks/SM= 1  threads/SM=1024  occupancy= 66.7%
+  register_heavy_kernel  regs/thread=104  static smem/block=     0 B
+      block=  32  blocks/SM=16  threads/SM= 512  occupancy= 33.3%
+      block=  64  blocks/SM= 8  threads/SM= 512  occupancy= 33.3%
+      block= 128  blocks/SM= 4  threads/SM= 512  occupancy= 33.3%
+      block= 256  blocks/SM= 2  threads/SM= 512  occupancy= 33.3%
+      block= 512  blocks/SM= 1  threads/SM= 512  occupancy= 33.3%
+      block=1024  cannot launch: needs more registers or shared memory than one SM has

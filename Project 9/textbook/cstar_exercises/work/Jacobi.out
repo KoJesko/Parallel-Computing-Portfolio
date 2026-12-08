@@ -1,0 +1,16 @@
+
+Program Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+
+*n =   32 iterations =   10  row-1 sum =  2.059035110474E+003
+SECTION parallel time =  2.818300000000E+004  sequential time =  6.779900000000E+005  speedup =  2.405670084803E+001
+
+
+SEQUENTIAL EXECUTION TIME: 707241
+PARALLEL EXECUTION TIME: 57437
+SPEEDUP:   12.31
+NUMBER OF PROCESSORS USED: 33
+
+*TERMINATE C* SYSTEM
+

@@ -1,0 +1,60 @@
+
+Program Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+
+*points = 1200  integral =  3.141592537849E+000
+SECTION parallel time =  1.895000000000E+003  sequential time =  5.414600000000E+004  speedup =  2.857308707124E+001
+
+
+SEQUENTIAL EXECUTION TIME: 54230
+PARALLEL EXECUTION TIME: 1982
+SPEEDUP:   27.36
+NUMBER OF PROCESSORS USED: 41
+
+*                  PERCENT UTILIZATION
+PROCESSOR    SINCE START    SINCE LAST BREAK
+     0           31               31
+     1           67               67
+     2           67               67
+     3           67               67
+     4           67               67
+     5           67               67
+     6           67               67
+     7           67               67
+     8           67               67
+     9           67               67
+    10           67               67
+    11           67               67
+    12           67               67
+    13           67               67
+    14           67               67
+    15           67               67
+    16           67               67
+    17           67               67
+    18           67               67
+    19           67               67
+    20           67               67
+    21           67               67
+    22           67               67
+    23           67               67
+    24           67               67
+    25           67               67
+    26           67               67
+    27           67               67
+    28           67               67
+    29           67               67
+    30           67               67
+    31           67               67
+    32           67               67
+    33           67               67
+    34           67               67
+    35           67               67
+    36           67               67
+    37           67               67
+    38           67               67
+    39           67               67
+    40           67               67
+
+*TERMINATE C* SYSTEM
+

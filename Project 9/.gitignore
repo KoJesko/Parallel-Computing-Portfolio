@@ -1,0 +1,7 @@
+# build outputs and profiler traces (make / make profile recreate them)
+bin/
+*.nsys-rep
+*.sqlite
+__pycache__/
+LISTFILE.TXT
+textbook/cstar_exercises/work/*.h

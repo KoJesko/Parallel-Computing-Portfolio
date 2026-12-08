@@ -1,0 +1,54 @@
+==PROF== Connected to process 23853 (~/Downloads/CS610-GPU-CUDA-student/CS610-GPU-CUDA-student/cuda-labs/bin/lab02_matmul)
+Matrix multiplication C = A x B, N = 1024 (2.1 GFLOP per product)
+
+CPU 1 core, i-j-k order       3254.8 ms      0.66 GFLOP/s
+CPU 1 core, i-k-j order         44.5 ms     48.29 GFLOP/s   (same work, better locality)
+
+GPU naive, uncoalesced         2.849 ms     753.7 GFLOP/s   rel.err 3.3e-07 
+GPU naive, coalesced           0.713 ms    3013.9 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 16x16 shared         0.523 ms    4106.6 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 32x32 shared         0.652 ms    3295.4 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 32x32, coarse x4     0.581 ms    3695.0 GFLOP/s   rel.err 3.3e-07 
+cuBLAS SGEMM                   0.084 ms   25619.9 GFLOP/s   rel.err 1.4e-06 
+==PROF== Disconnected from process 23853
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","dram__bytes_read.sum","","n/a"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","dram__bytes_write.sum","","n/a"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed","%","97.90"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_bytes.sum","byte","18,270,518,048"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum","","67,108,864"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum","sector","570,425,344"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","launch__registers_per_thread","register/thread","40"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","lts__t_bytes.sum","byte","593,941,728"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","23.04"
+"0","23853","lab02_matmul","127.0.0.1","mm_naive_bad(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","96.54"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","dram__bytes_read.sum","","n/a"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","dram__bytes_write.sum","","n/a"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed","%","94.57"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_bytes.sum","byte","4,298,873,696"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum","","67,108,864"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum","sector","134,217,728"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","launch__registers_per_thread","register/thread","33"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","lts__t_bytes.sum","byte","543,174,048"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","94.57"
+"1","23853","lab02_matmul","127.0.0.1","mm_naive(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","95.75"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","dram__bytes_read.sum","","n/a"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","dram__bytes_write.sum","","n/a"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed","%","94.87"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_bytes.sum","byte","541,247,552"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum","","4,194,304"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum","sector","16,777,216"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","launch__registers_per_thread","register/thread","40"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","lts__t_bytes.sum","byte","535,204,992"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","94.87"
+"2","23853","lab02_matmul","127.0.0.1","void mm_tiled<16>(const float *, const float *, float *, int)","1","7","(16, 16, 1)","(64, 64, 1)","0","12.0","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","96.33"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","dram__bytes_read.sum","","n/a"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","dram__bytes_write.sum","","n/a"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","gpu__compute_memory_throughput.avg.pct_of_peak_sustained_elapsed","%","75.95"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","l1tex__t_bytes.sum","byte","171,966,464"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum","","1,310,720"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum","sector","5,242,880"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","launch__registers_per_thread","register/thread","64"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","lts__t_bytes.sum","byte","187,246,496"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","75.95"
+"3","23853","lab02_matmul","127.0.0.1","void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int)","1","7","(32, 32, 1)","(8, 32, 1)","0","12.0","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","66.63"

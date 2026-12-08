@@ -1,0 +1,16 @@
+
+Program Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+
+*n =  256  sorted =    1
+SECTION parallel time =  1.523600000000E+004  sequential time =  2.924688000000E+006  speedup =  1.919590443686E+002
+
+
+SEQUENTIAL EXECUTION TIME: 2936517
+PARALLEL EXECUTION TIME: 27068
+SPEEDUP:  108.49
+NUMBER OF PROCESSORS USED: 257
+
+*TERMINATE C* SYSTEM
+

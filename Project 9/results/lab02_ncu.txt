@@ -1,0 +1,185 @@
+==PROF== Connected to process 23765 (~/Downloads/CS610-GPU-CUDA-student/CS610-GPU-CUDA-student/cuda-labs/bin/lab02_matmul)
+==PROF== Profiling "1:7:mm_naive_bad:1": 0%....50%....100% - 10 passes
+==PROF== Profiling "1:7:mm_naive:1": 0%....50%....100% - 10 passes
+==PROF== Profiling "1:7:mm_tiled:1": 0%....50%....100% - 10 passes
+==PROF== Profiling "1:7:mm_tiled_coarse:1": 0%....50%....100% - 10 passes
+Matrix multiplication C = A x B, N = 1024 (2.1 GFLOP per product)
+
+CPU 1 core, i-j-k order       3371.0 ms      0.64 GFLOP/s
+CPU 1 core, i-k-j order         44.1 ms     48.70 GFLOP/s   (same work, better locality)
+
+GPU naive, uncoalesced         3.357 ms     639.7 GFLOP/s   rel.err 3.3e-07 
+GPU naive, coalesced           0.850 ms    2526.6 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 16x16 shared         0.648 ms    3311.5 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 32x32 shared         0.707 ms    3037.0 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 32x32, coarse x4     0.576 ms    3726.7 GFLOP/s   rel.err 3.3e-07 
+cuBLAS SGEMM                   0.090 ms   23889.0 GFLOP/s   rel.err 1.4e-06 
+==PROF== Disconnected from process 23765
+[23765] lab02_matmul@127.0.0.1
+  mm_naive_bad(const float *, const float *, float *, int) (64, 64, 1)x(16, 16, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz        14.94
+    SM Frequency                    Ghz         2.48
+    Elapsed Cycles                cycle    8,342,223
+    Memory Throughput                 %        97.81
+    DRAM Throughput                   %         1.00
+    Duration                         ms         3.36
+    L1/TEX Cache Throughput           %        98.99
+    L2 Cache Throughput               %         9.78
+    SM Active Cycles              cycle 8,241,657.33
+    Compute (SM) Throughput           %        23.02
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of this device.  
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing L1 (97.8% of peak) in the Memory Workload Analysis section.                                
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------------
+    Metric Name                             Metric Unit Metric Value
+    --------------------------------------- ----------- ------------
+    Local Memory Spilling Requests                                 0
+    Local Memory Spilling Request Overhead            %            0
+    L2 Sector Promotion Misses                        %            0
+    Shared Memory Spilling Requests                                0
+    Shared Memory Spilling Request Overhead           %            0
+    Memory Throughput                           Gbyte/s         9.59
+    Mem Busy                                          %        97.81
+    Max Bandwidth                                     %        23.02
+    L1/TEX Hit Rate                                   %        97.03
+    L2 Persisting Size                            Mbyte         9.44
+    L2 Compression Success Rate                       %            0
+    L2 Compression Ratio                                           0
+    L2 Compression Input Sectors                 sector            0
+    L2 Hit Rate                                       %        87.25
+    Mem Pipes Busy                                    %        23.02
+    --------------------------------------- ----------- ------------
+
+  mm_naive(const float *, const float *, float *, int) (64, 64, 1)x(16, 16, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz        14.94
+    SM Frequency                    Ghz         2.47
+    Elapsed Cycles                cycle    2,028,679
+    Memory Throughput                 %        94.78
+    DRAM Throughput                   %         2.97
+    Duration                         us       819.14
+    L1/TEX Cache Throughput           %        95.81
+    L2 Cache Throughput               %        29.34
+    SM Active Cycles              cycle 2,004,173.56
+    Compute (SM) Throughput           %        94.78
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of this device.  
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing workloads in the Compute Workload Analysis section.                                        
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------------
+    Metric Name                             Metric Unit Metric Value
+    --------------------------------------- ----------- ------------
+    Local Memory Spilling Requests                                 0
+    Local Memory Spilling Request Overhead            %            0
+    L2 Sector Promotion Misses                        %            0
+    Shared Memory Spilling Requests                                0
+    Shared Memory Spilling Request Overhead           %            0
+    Memory Throughput                           Gbyte/s        28.45
+    Mem Busy                                          %        71.12
+    Max Bandwidth                                     %        94.78
+    L1/TEX Hit Rate                                   %        87.37
+    L2 Persisting Size                            Mbyte         9.44
+    L2 Compression Success Rate                       %            0
+    L2 Compression Ratio                                           0
+    L2 Compression Input Sectors                 sector            0
+    L2 Hit Rate                                       %        95.37
+    Mem Pipes Busy                                    %        94.78
+    --------------------------------------- ----------- ------------
+
+  void mm_tiled<16>(const float *, const float *, float *, int) (64, 64, 1)x(16, 16, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz        14.94
+    SM Frequency                    Ghz         2.47
+    Elapsed Cycles                cycle    1,521,779
+    Memory Throughput                 %        94.83
+    DRAM Throughput                   %         4.07
+    Duration                         us       614.56
+    L1/TEX Cache Throughput           %        95.86
+    L2 Cache Throughput               %        25.90
+    SM Active Cycles              cycle 1,503,019.06
+    Compute (SM) Throughput           %        94.83
+    ----------------------- ----------- ------------
+
+    INF   This workload is utilizing greater than 80.0% of the available compute or memory performance of this device.  
+          To further improve performance, work will likely need to be shifted from the most utilized to another unit.   
+          Start by analyzing workloads in the Compute Workload Analysis section.                                        
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------------
+    Metric Name                             Metric Unit Metric Value
+    --------------------------------------- ----------- ------------
+    Local Memory Spilling Requests                                 0
+    Local Memory Spilling Request Overhead            %            0
+    L2 Sector Promotion Misses                        %            0
+    Shared Memory Spilling Requests                                0
+    Shared Memory Spilling Request Overhead           %            0
+    Memory Throughput                           Gbyte/s        38.92
+    Mem Busy                                          %        60.28
+    Max Bandwidth                                     %        94.83
+    L1/TEX Hit Rate                                   %         1.20
+    L2 Persisting Size                            Mbyte         9.44
+    L2 Compression Success Rate                       %            0
+    L2 Compression Ratio                                           0
+    L2 Compression Input Sectors                 sector            0
+    L2 Hit Rate                                       %        96.78
+    Mem Pipes Busy                                    %        94.83
+    --------------------------------------- ----------- ------------
+
+  void mm_tiled_coarse<32, 4>(const float *, const float *, float *, int) (8, 32, 1)x(32, 32, 1), Context 1, Stream 7, Device 0, CC 12.0
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz        14.94
+    SM Frequency                    Ghz         2.48
+    Elapsed Cycles                cycle    1,678,392
+    Memory Throughput                 %        76.00
+    DRAM Throughput                   %         4.91
+    Duration                         us       677.38
+    L1/TEX Cache Throughput           %        83.49
+    L2 Cache Throughput               %         7.64
+    SM Active Cycles              cycle 1,526,808.76
+    Compute (SM) Throughput           %        76.00
+    ----------------------- ----------- ------------
+
+    INF   Compute and Memory are well-balanced: To reduce runtime, both computation and memory traffic must be reduced. 
+          Check both the Compute Workload Analysis and Memory Workload Analysis sections.                               
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------------
+    Metric Name                             Metric Unit Metric Value
+    --------------------------------------- ----------- ------------
+    Local Memory Spilling Requests                                 0
+    Local Memory Spilling Request Overhead            %            0
+    L2 Sector Promotion Misses                        %            0
+    Shared Memory Spilling Requests                                0
+    Shared Memory Spilling Request Overhead           %            0
+    Memory Throughput                           Gbyte/s        46.94
+    Mem Busy                                          %        45.50
+    Max Bandwidth                                     %        76.00
+    L1/TEX Hit Rate                                   %            0
+    L2 Persisting Size                            Mbyte         9.44
+    L2 Compression Success Rate                       %            0
+    L2 Compression Ratio                                           0
+    L2 Compression Input Sectors                 sector            0
+    L2 Hit Rate                                       %        92.67
+    Mem Pipes Busy                                    %        76.00
+    --------------------------------------- ----------- ------------
+

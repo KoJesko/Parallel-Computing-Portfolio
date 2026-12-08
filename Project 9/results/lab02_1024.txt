@@ -1,0 +1,12 @@
+### command: ./bin/lab02_matmul -- median of 3 runs
+Matrix multiplication C = A x B, N = 1024 (2.1 GFLOP per product)
+
+CPU 1 core, i-j-k order       3338.7 ms      0.64 GFLOP/s
+CPU 1 core, i-k-j order         44.2 ms     48.54 GFLOP/s   (same work, better locality)
+
+GPU naive, uncoalesced         3.052 ms     703.7 GFLOP/s   rel.err 3.3e-07 
+GPU naive, coalesced           0.706 ms    3042.0 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 16x16 shared         0.519 ms    4134.7 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 32x32 shared         0.566 ms    3791.2 GFLOP/s   rel.err 3.3e-07 
+GPU tiled 32x32, coarse x4     0.567 ms    3789.1 GFLOP/s   rel.err 3.3e-07 
+cuBLAS SGEMM                   0.086 ms   24844.1 GFLOP/s   rel.err 1.4e-06 

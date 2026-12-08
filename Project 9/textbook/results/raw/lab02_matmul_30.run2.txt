@@ -1,0 +1,11 @@
+Matrix multiplication C = A x B, N = 30 (0.0 GFLOP per product)
+
+CPU 1 core, i-j-k order          0.0 ms      9.94 GFLOP/s
+CPU 1 core, i-k-j order          0.0 ms     18.24 GFLOP/s   (same work, better locality)
+
+GPU naive, uncoalesced         0.003 ms      17.5 GFLOP/s   rel.err 1.4e-07 
+GPU naive, coalesced           0.003 ms      20.1 GFLOP/s   rel.err 1.4e-07 
+GPU tiled 16x16 shared         0.002 ms      27.0 GFLOP/s   rel.err 1.4e-07 
+GPU tiled 32x32 shared         0.003 ms      21.2 GFLOP/s   rel.err 1.4e-07 
+GPU tiled 32x32, coarse x4     0.005 ms      10.4 GFLOP/s   rel.err 1.4e-07 
+cuBLAS SGEMM                   0.015 ms       3.6 GFLOP/s   rel.err 1.6e-07 

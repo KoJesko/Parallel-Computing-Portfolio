@@ -1,0 +1,20 @@
+### command: ./bin/tb06_spatial_filter -- median of 3 runs
+
+3x3 averaging filter (3x3, divisor 9). Times in microseconds.
+     n   CPU 1 core     global   constant     shared   Mpixels/s  shared+copies    speedup  correct
+    64          4.5        1.8        1.2        2.0        2086           21.2         2x      yes
+   256         72.1        2.5        1.5        2.2       29243           52.1        32x      yes
+  1280       1768.8       24.5       10.8       22.8       71983          642.9        77x      yes
+  4096      18290.5      276.8      194.5      266.1       63042         7089.2        69x      yes
+  8192      73466.2     1191.7      840.7     1092.9       61403        31377.4        68x      yes
+
+5x5 pyramid (Figure 10.3) filter (5x5, divisor 81). Times in microseconds.
+     n   CPU 1 core     global   constant     shared   Mpixels/s  shared+copies    speedup  correct
+    64         10.4        2.2        1.4        1.9        2108           21.2         5x      yes
+   256        166.9        3.3        1.8        2.5       25829           54.3        66x      yes
+  1280       4156.7       39.2       15.9       27.9       58728          647.1       149x      yes
+  4096      42759.5      446.7      257.3      363.2       46187         6614.2       118x      yes
+  8192     171962.7     1622.1      872.8     1288.5       52082        29775.6       133x      yes
+
+The C* simulator runs the 3x3 filter at n = 64 and 256 (one process per row);
+Figure 10.4 uses n = 1280 on a 128-processor hypercube.

@@ -1,0 +1,16 @@
+
+Program Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+
+*points = 1200  integral =  3.141592537849E+000
+SECTION parallel time =  1.895000000000E+003  sequential time =  5.414600000000E+004  speedup =  2.857308707124E+001
+
+
+SEQUENTIAL EXECUTION TIME: 54230
+PARALLEL EXECUTION TIME: 1982
+SPEEDUP:   27.36
+NUMBER OF PROCESSORS USED: 41
+
+*TERMINATE C* SYSTEM
+

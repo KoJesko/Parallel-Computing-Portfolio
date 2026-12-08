@@ -1,0 +1,10 @@
+Matrix multiplication C = A x B, N = 4096 (137.4 GFLOP per product)
+
+N > 2048: skipping the CPU, cuBLAS result used as the reference.
+
+GPU naive, uncoalesced       199.947 ms     687.4 GFLOP/s   rel.err 3.1e-06 
+GPU naive, coalesced          57.085 ms    2407.6 GFLOP/s   rel.err 3.1e-06 
+GPU tiled 16x16 shared        43.222 ms    3179.8 GFLOP/s   rel.err 3.1e-06 
+GPU tiled 32x32 shared        43.482 ms    3160.8 GFLOP/s   rel.err 3.1e-06 
+GPU tiled 32x32, coarse x4    45.936 ms    2992.0 GFLOP/s   rel.err 3.1e-06 
+cuBLAS SGEMM                   4.309 ms   31898.2 GFLOP/s   rel.err 0.0e+00 

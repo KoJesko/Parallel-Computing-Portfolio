@@ -1,0 +1,20 @@
+### command: ./bin/lab06_jacobi -- median of 3 runs
+Part 1: 1024 x 1024 interior points, 500 sweeps (no convergence test)
+  version              total ms     us/sweep   speedup  max |err|
+  CPU 1 core               79.6        159.3      1.0x          -
+  GPU global memory         4.2          8.4     18.9x    0.0e+00
+  GPU shared tile           4.2          8.5     18.7x    0.0e+00
+
+Part 2: 256 x 256 to convergence (max change < 0.001), shared-tile kernel
+  test every   sweeps   total ms     us/sweep    final max
+  1             16588      157.9         9.52     9.99e-04
+  10            16590       54.2         3.27     9.99e-04
+  100           16600       28.2         1.70     9.99e-04
+
+Part 3 (extension): red-black relaxation, 256 x 256, test every 10 sweeps
+  check: 50 GPU red-black SOR sweeps vs CPU, max |err| = 0.0e+00
+  reference u*: 20000 red-black SOR sweeps (converged to FP32 rounding)
+  method (change < tol)        sweeps   total ms   us/sweep  max|u - u*|
+  Jacobi                        16590       56.9       3.43       12.029
+  red-black Gauss-Seidel        12260       60.2       4.91        6.519
+  red-black SOR, w = 1.9758       440        2.1       4.76        0.012

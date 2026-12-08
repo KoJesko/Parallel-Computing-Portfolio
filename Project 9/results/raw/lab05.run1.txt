@@ -1,0 +1,18 @@
+
+RANDOM image, 67108864 pixels. CPU (1 core): 12.90 ms
+  kernel             blocks  time(ms)   speedup   check
+  global_atomic      262144    20.046      0.6x      ok
+  privatized         262144     3.290      3.9x      ok
+  priv_coarse           560     0.330     39.0x      ok
+  ext:warp_copies       560     0.326     39.6x      ok
+  ext:warp_agg          560     0.767     16.8x      ok
+  ext:vec4_loads        560     0.142     91.0x      ok
+
+FLAT (all pixels = 128) image, 67108864 pixels. CPU (1 core): 12.45 ms
+  kernel             blocks  time(ms)   speedup   check
+  global_atomic      262144    49.289      0.3x      ok
+  privatized         262144     0.562     22.1x      ok
+  priv_coarse           560     0.326     38.2x      ok
+  ext:warp_copies       560     0.334     37.3x      ok
+  ext:warp_agg          560     0.389     32.0x      ok
+  ext:vec4_loads        560     0.139     89.6x      ok

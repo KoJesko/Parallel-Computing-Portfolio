@@ -1,0 +1,13 @@
+Exercise 3: NumericalIntegration.c on the C* simulator, numpoints = 30
+Times in simulator units (~1 ns). 'busy' = mean utilization of processors 0..P-1 over the run.
+version                   numproc     points    par. time   speedup  processors    busy%     integral
+forall (Fig. 5.8)              40       1200         1895     28.57          41       66   3.14159254
+forall (Fig. 5.8)             100       3000         2615     51.73         101       49   3.14159264
+forall (Fig. 5.8)             200       6000         3815     70.90         115       60   3.14159265
+forall (Fig. 5.8)             400      12000         6215     87.03         115       74   3.14159265
+forall (Fig. 5.8)            1000      30000        13415    100.79         115       87   3.14159265
+forall ... grouping 2        1000      30000        11642    116.17         410       28   3.14159265
+forall ... grouping 5        1000      30000        11672    115.85         201       56   3.14159265
+forall ... grouping 10       1000      30000        14774     91.46         101       89   3.14159265
+forall ... grouping 20       1000      30000        27684     48.80          51       95   3.14159265
+forall ... grouping 50       1000      30000        67854     19.91          21       94   3.14159265

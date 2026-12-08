@@ -1,0 +1,9 @@
+Bitonic merge sort. Times in microseconds (GPU: mean of repeated sorts of the same input).
+        n    steps CPU std::sort    GPU global  launches    GPU shared  launches   thrust::sort  correct
+       64       21          1.7          35.6        21           4.2         1           17.9      yes
+      512       45         12.0          58.2        45           6.1         1           17.3      yes
+    65536      136       2362.6         183.0       136          50.3        28           41.2      yes
+  1048576      210      45471.8        1098.8       210         570.5        66          148.3      yes
+ 16777216      300     860094.4       53482.1       300       24983.9       120         1210.2      yes
+
+The C* simulator times the same algorithm at n = 64 and 512 (1 time unit ~ 1 ns).

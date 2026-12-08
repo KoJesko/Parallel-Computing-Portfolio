@@ -1,0 +1,8 @@
+N-body forces, CPU fairness. 16 OpenMP threads. Times in ms (rows sampled above 16384 and scaled).
+      n     original        rsqrt    rsqrt+omp rsqrt gain   omp gain    GPU tiled     GPU/orig      GPU/omp
+   4096        42.66        12.14         1.33       3.5x       9.1x        0.086         499x          16x
+        rel. error vs original: rsqrt 6.6e-06, omp 6.6e-06, GPU 7.4e-08   (CPU rsqrt: 27.6 GFLOP/s, omp: 252.5 GFLOP/s)
+  16384       683.69       204.13        22.34       3.3x       9.1x        0.363        1882x          62x
+        rel. error vs original: rsqrt 4.0e-05, omp 4.0e-05, GPU 2.9e-07   (CPU rsqrt: 26.3 GFLOP/s, omp: 240.3 GFLOP/s)
+  65536     10910.15      3117.37       380.93       3.5x       8.2x        4.824        2261x          79x
+        rel. error vs original: rsqrt 2.9e-05, omp 2.9e-05, GPU 1.2e-07   (CPU rsqrt: 27.6 GFLOP/s, omp: 225.5 GFLOP/s)

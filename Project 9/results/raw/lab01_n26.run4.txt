@@ -1,0 +1,9 @@
+n = 2^26 = 67108864 floats (268 MB per array), 256 threads/block, 262144 blocks
+CPU (1 core)                :    20.01 ms
+Host->device copy (a, b)    :    23.09 ms  (23.2 GB/s over PCIe)
+Kernel, one thread/element  :    1.607 ms  (501 GB/s = 56% of 896 GB/s peak)
+Kernel, grid-stride ( 560 b) :    1.653 ms  (487 GB/s)
+Device->host copy (c)       :    12.55 ms
+Speedup, kernel only        :     12.5x
+Speedup, including copies   :     0.54x   <- Amdahl: the copies are the 'sequential' part
+Result check                : PASSED

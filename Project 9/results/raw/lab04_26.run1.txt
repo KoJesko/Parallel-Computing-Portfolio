@@ -1,0 +1,9 @@
+Sum of n = 2^26 floats. CPU (1 core): 55.05 ms, sum = 3.355554e+07
+kernel                   blocks  time(ms)     GB/s    rel.err
+atomic_all               262144   155.977      1.7    5.0e-01
+tree_divergent           262144     0.681    394.2    1.4e-05
+tree_sequential          262144     0.666    402.9    1.4e-05
+warp_shuffle             262144     0.552    486.4    1.4e-05
+grid_stride                 560     0.555    483.9    2.9e-07
+Peak DRAM bandwidth: 896 GB/s -- a good reduction is limited only by reading x once.
+Speedup of grid_stride over CPU is in the last row's time vs 55.05 ms.

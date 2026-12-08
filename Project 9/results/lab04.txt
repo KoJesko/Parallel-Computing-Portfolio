@@ -1,0 +1,10 @@
+### command: ./bin/lab04_reduction -- median of 3 runs
+Sum of n = 2^24 floats. CPU (1 core): 13.75 ms, sum = 8.388687e+06
+kernel                   blocks  time(ms)     GB/s    rel.err
+atomic_all                65536    39.430      1.7    2.0e-05
+tree_divergent            65536     0.172    389.4    3.5e-06
+tree_sequential           65536     0.170    395.5    3.6e-06
+warp_shuffle              65536     0.140    478.2    3.2e-06
+grid_stride                 560     0.141    475.7    1.7e-07
+Peak DRAM bandwidth: 896 GB/s -- a good reduction is limited only by reading x once.
+Speedup of grid_stride over CPU is in the last row's time vs 13.75 ms.

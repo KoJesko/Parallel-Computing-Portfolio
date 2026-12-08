@@ -1,0 +1,22 @@
+Part A: strided copy over a 67 MB array (peak 896 GB/s)
+  stride  elements   time(ms)  useful GB/s   efficiency
+       1   16777216      0.214        626.5        69.9%
+       2    8388608      0.339        198.0        22.1%
+       4    4194304      0.350         96.0        10.7%
+       8    2097152      0.353         47.6         5.3%
+      16    1048576      0.191         43.8         4.9%
+      32     524288      0.152         27.7         3.1%
+
+  offset  time(ms)  GB/s     (misaligned starts cost far less than strides)
+       0     0.202   665.3
+       8     0.197   681.1
+      16     0.196   684.6
+      24     0.196   684.5
+      32     0.201   667.0
+
+Part B: 8192 x 8192 matrix transpose (268 MB)
+  kernel                          time(ms)    GB/s   check
+  copy (upper bound)                 0.848    633.3   ok
+  transpose naive                    2.209    243.0   ok
+  transpose shared, conflicts        1.002    535.8   ok
+  transpose shared, padded           0.976    550.2   ok

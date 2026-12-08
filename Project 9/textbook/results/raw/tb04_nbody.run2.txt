@@ -1,0 +1,9 @@
+N-body force computation (n^2 pairs). Times in microseconds.
+      n   CPU 1 core    GPU naive    GPU tiled tiled GFLOP/s      +copies    speedup  rel error
+    100        26.3           3.6          6.2         32.2         21.0         4x    1.5e-07
+   4096     35203.4         218.7         93.7       3581.9        109.7       376x    7.4e-08
+  16384    557873.3         773.5        360.9      14876.3        378.8      1546x    2.9e-07
+  65536   8930164.9*       6103.4       4575.7      18772.9       4679.0      1952x    1.2e-07
+* CPU time estimated from the first rows of the force matrix, scaled to n rows.
+
+The C* simulator runs n = 100 as Figure 9.3 (100 processes) and Figure 9.4 (RING(25), partitions of 4).

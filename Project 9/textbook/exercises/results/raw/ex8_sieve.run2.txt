@@ -1,0 +1,9 @@
+Sieve of Eratosthenes: count the primes <= n. Times in ms (GPU: kernels only, mean of repeats;
+the base primes <= sqrt(n) are found on the CPU and copied in, which is included in +copies).
+           n  bprimes        pi(n)   CPU 1 core   GPU global  GPU segmented    +copies    speedup    correct
+       32000       40         3432        0.023        0.014          0.015      0.025       0.9x        yes
+    32000000      744      1973815       33.906        1.915          0.156      0.185     183.5x        yes
+  1000000000     3401     50847534     3265.881      389.251         12.453     12.298     265.6x        yes
+
+speedup = CPU 1 core / (GPU segmented + copies). n = 32,000 is the size of the C* pipeline
+sieve (portfolio Project 3); 32,000,000 is 1,000 times larger.

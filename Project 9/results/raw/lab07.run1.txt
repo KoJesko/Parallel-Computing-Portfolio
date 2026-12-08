@@ -1,0 +1,12 @@
+Part A: host->device copy of 268 MB
+  pageable malloc()      :   11.41 ms   23.54 GB/s
+  pinned cudaMallocHost():    4.65 ms   57.76 GB/s
+
+Part B: copy in -> compute (40 sin/cos steps per element) -> copy out
+  kernel alone            :    5.78 ms
+  serial (1 stream)       :   15.09 ms
+  pipelined, 2 streams    :   11.28 ms  (1.34x vs serial) ok
+  pipelined, 4 streams    :    9.01 ms  (1.67x vs serial) ok
+  pipelined, 8 streams    :    8.76 ms  (1.72x vs serial) ok
+
+Tip: run 'nsys profile --stats=true ./bin/lab07_streams' and open the report to see the overlap.

@@ -1,0 +1,19 @@
+### command: ~/ml-env/bin/python ml/lab09_torch_speed.py -- median of 3 runs
+GPU: NVIDIA GeForce RTX 5070 Ti | PyTorch 2.15.0+cu132 
+
+1. Matrix multiply 4096 x 4096 (137 GFLOP)
+   CPU (8 threads, FP32):     158.5 ms       867 GFLOP/s
+   GPU FP32                    :      4.55 ms     30235 GFLOP/s  (35x the CPU)
+   GPU FP16 (Tensor Cores)     :      2.26 ms     60783 GFLOP/s  (70x the CPU)
+
+2. Arithmetic intensity (flops per byte of DRAM traffic)
+   x + y :       40 GFLOP/s,    480 GB/s  -> 1 flop per 12 bytes: memory-bound
+   x @ y :    32583 GFLOP/s                -> ~n/6 flops per byte: compute-bound
+
+3. Training throughput of an MLP (4096 -> 4096 -> 4096 -> 10)
+    batch   FP32 samples/s   AMP samples/s
+       16             8213            6459
+       64            38135           26646
+      256            80307           83869
+     1024           135480          196020
+   Small batches cannot fill the GPU's thousands of threads; AMP uses Tensor Cores.

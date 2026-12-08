@@ -1,0 +1,16 @@
+GPU: NVIDIA GeForce RTX 5070 Ti
+Extension compiled/loaded in 0.0 s
+
+x is 8192 x 4096 float32 = 134 MB
+version                              ms  GB/s (min. traffic)
+PyTorch eager (2 kernels)         0.877                  306
+custom fused CUDA C kernel        0.456                  588
+torch.compile (generated)         0.413                  649
+
+The fused versions move half as many bytes, so for a memory-bound operation they approach 2x faster.
+
+Extension: bias + GELU (exact erf form), max |custom - PyTorch| = 0.0e+00
+version                              ms  GB/s (min. traffic)
+PyTorch eager gelu(x + b)         0.865                  310
+custom fused bias+GELU kernel     0.523                  514
+torch.compile gelu(x + b)         0.499                  538

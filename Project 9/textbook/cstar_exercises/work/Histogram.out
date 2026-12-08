@@ -1,0 +1,16 @@
+
+Program Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+
+*n =   60 max =   15  total count = 3600
+SECTION parallel time =  4.602000000000E+003  sequential time =  1.656400000000E+005  speedup =  3.599304650152E+001
+
+
+SEQUENTIAL EXECUTION TIME: 261173
+PARALLEL EXECUTION TIME: 100138
+SPEEDUP:    2.61
+NUMBER OF PROCESSORS USED: 61
+
+*TERMINATE C* SYSTEM
+

@@ -1,0 +1,19 @@
+Part 1: 2048 x 2048 interior points, 200 sweeps (no convergence test)
+  version              total ms     us/sweep   speedup  max |err|
+  CPU 1 core              148.0        740.2      1.0x          -
+  GPU global memory         6.0         29.9     24.7x    0.0e+00
+  GPU shared tile           6.4         31.9     23.2x    0.0e+00
+
+Part 2: 512 x 512 to convergence (max change < 0.001), shared-tile kernel
+  test every   sweeps   total ms     us/sweep    final max
+  1             23489      262.5        11.18     9.99e-04
+  10            23550      103.1         4.38     9.99e-04
+  100           23600       73.7         3.12     9.99e-04
+
+Part 3 (extension): red-black relaxation, 512 x 512, test every 10 sweeps
+  check: 50 GPU red-black SOR sweeps vs CPU, max |err| = 0.0e+00
+  reference u*: 20000 red-black SOR sweeps (converged to FP32 rounding)
+  method (change < tol)        sweeps   total ms   us/sweep  max|u - u*|
+  Jacobi                        23550      103.1       4.38       31.343
+  red-black Gauss-Seidel        20650      130.8       6.33       20.291
+  red-black SOR, w = 1.9878       850        5.2       6.18        0.014
